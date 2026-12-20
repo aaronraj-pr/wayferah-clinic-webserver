@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Way Ferah | Dr. Amal Raj P R, MBBS</title>
+<meta name="description" content="Way Ferah, the clinic of Dr. Amal Raj P R, MBBS.">
+<style>
+:root{--ink:#111;--muted:#555;--line:#e3e3e3;--accent:#3f7a5a;--bg:#f7f7f5}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font-family:Segoe UI,Arial,Helvetica,sans-serif;color:var(--ink);line-height:1.65;background:#fff}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+.hero{background:#000;color:#fff;text-align:center;padding:72px 20px}
+.hero img{width:min(220px,55vw);height:auto}
+.badge{display:inline-block;margin-top:18px;padding:4px 14px;border:1px solid #888;border-radius:99px;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase}
+.hero p{max-width:560px;margin:16px auto 0;color:#ccc}
+section{padding:44px 0;border-bottom:1px solid var(--line)}
+h2{margin:0 0 14px;font-size:1.3rem}
+.sub{color:var(--muted);margin:0}
+ul{padding-left:20px}
+.btn{display:inline-block;padding:11px 22px;border-radius:6px;font-weight:600;text-decoration:none;background:var(--ink);color:#fff;margin:4px 6px 4px 0}
+.btn.alt{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+footer{background:var(--bg);color:var(--muted);font-size:.85rem;padding:22px 20px;text-align:center}
+</style>
+</head>
+<body>
+<div class="hero">
+  <img src="assets/logo-white.png" alt="Way Ferah logo">
+  <div><span class="badge" data-field="status" data-if="status"></span></div>
+  <p data-field="tagline" data-if="tagline"></p>
+</div>
+
+<main class="wrap">
+  <section>
+    <h2 data-field="doctor">Doctor</h2>
+    <p class="sub"><span data-field="qualification" data-if="qualification"></span></p>
+    <p class="sub" data-field="registration" data-if="registration"></p>
+    <p data-field="bio" data-if="bio"></p>
+  </section>
+
+  <section data-if="services">
+    <h2>Services</h2>
+    <ul id="svc"></ul>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p><a class="btn" href="#contact" data-tel data-show>Call</a>
+       <a class="btn alt" href="#contact" data-wa>WhatsApp</a></p>
+    <p data-if="timings"><strong>Timings:</strong> <span data-field="timings"></span></p>
+    <p data-if="address"><strong>Address:</strong> <span data-field="address"></span></p>
+  </section>
+</main>
+
+<footer>
+  This website gives general information only and is not a substitute for medical advice.
+  In an emergency, call 112 or go to the nearest hospital.
+</footer>
+
+<script src="config.js"></script>
+<script>
+(function(){
+  var c = window.CLINIC || {};
+  document.title = (c.name || 'Clinic') + (c.doctor ? ' | ' + c.doctor + (c.qualification ? ', ' + c.qualification : '') : '');
+  document.querySelectorAll('[data-field]').forEach(function(e){ var v = c[e.dataset.field]; if(v) e.textContent = v; });
+  document.querySelectorAll('[data-if]').forEach(function(e){
+    var v = c[e.dataset.if];
+    if(!v || (Array.isArray(v) && !v.length)) e.hidden = true;
+  });
+  var ul = document.getElementById('svc');
+  (c.services || []).forEach(function(s){ var li = document.createElement('li'); li.textContent = s; ul.appendChild(li); });
+  document.querySelectorAll('[data-tel]').forEach(function(a){
+    if(!c.phoneTel) return;
+    a.href = 'tel:' + c.phoneTel;
+    if(a.hasAttribute('data-show')) a.textContent = 'Call ' + c.phoneDisplay;
+  });
+  document.querySelectorAll('[data-wa]').forEach(function(a){
+    if(!c.whatsapp) return;
+    a.href = 'https://wa.me/' + c.whatsapp + '?text=' + encodeURIComponent('Hello, I would like to ask about an appointment.');
+  });
+})();
+</script>
+</body>
+</html>
