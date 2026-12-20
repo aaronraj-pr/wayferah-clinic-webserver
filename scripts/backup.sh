@@ -2,6 +2,7 @@
 # Backs up the website and Apache config; keeps the last 7 days.
 # Cron example (as root): 0 2 * * * /path/to/scripts/backup.sh
 set -euo pipefail
+umask 077
 
 BACKUP_DIR="/var/backups/clinic-site"
 KEEP_DAYS=7
